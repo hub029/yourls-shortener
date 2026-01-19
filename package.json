@@ -1,0 +1,26 @@
+{
+  "name": "notion-yourls-integration",
+  "version": "1.0.0",
+  "description": "Integration tool for generating shortened URLs in Notion using YOURLS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.3",
+    "aws-sdk": "^2.1423.0",
+    "axios": "^1.5.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "qrcode": "^1.5.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "private": true
+}

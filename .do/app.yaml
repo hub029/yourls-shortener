@@ -1,0 +1,29 @@
+name: yourls-shortener
+region: nyc
+services:
+  - name: web
+    github:
+      branch: main
+      deploy_on_push: true
+      # repo: your-username/your-repo-name  # Uncomment and update after connecting repo
+    build_command: npm install
+    run_command: npm start
+    http_port: 3000
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    instance_count: 1
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 10
+      period_seconds: 30
+    envs:
+      - key: NODE_ENV
+        value: production
+      # Add these environment variables in DigitalOcean dashboard:
+      # - NOTION_API_KEY
+      # - NOTION_DATABASE_ID
+      # - YOURLS_API_KEY
+      # - AWS_ACCESS_KEY_ID
+      # - AWS_SECRET_ACCESS_KEY
+      # - AWS_REGION
+      # - S3_BUCKET_NAME
+      # - WEBHOOK_SECRET
